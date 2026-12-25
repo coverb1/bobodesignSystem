@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* 1. DESIGN TOKENS */
+:root {
+  --color-primary: #F26522;
+  --color-primary-dark: #DB5015;
+  --color-primary-light: #FFF0E8;
+
+  --color-black: #171717;
+  --color-dark: #262626;
+  --color-gray: #737373;
+  --color-light-gray: #F5F5F5;
+  --color-border: #E5E5E5;
+  --color-white: #FFFFFF;
+
+  --background: #FFFFFF;
+  --foreground: #171717;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  --container-width: 1440px;
+  --header-height: 84px;
+  --section-spacing: 100px;
+  --transition: 250ms ease;
+}
+
+@layer base {
+  /* 2. RESET & BASE STYLES */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button, input, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; max-width: 100%; }
+  ul, ol { list-style: none; }
+
+  /* 3. TYPOGRAPHY */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-black);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+  h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  p { color: var(--color-gray); }
+
+  /* 4. LAYOUT */
+  .container {
+    width: min(100% - 40px, var(--container-width));
+    margin-inline: auto;
+  }
+  .section { padding-block: var(--section-spacing); }
+
+  /* 5. BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .btn-primary { background-color: var(--color-primary); color: var(--color-white); }
+  .btn-primary:hover { background-color: var(--color-primary-dark); }
+  .btn-outline {
+    border-color: var(--color-primary);
+    background-color: transparent;
+    color: var(--color-primary);
+  }
+  .btn-outline:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+  /* 6. FORM ELEMENTS */
+  input, textarea, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    outline: none;
+    background-color: var(--color-white);
+    color: var(--color-black);
+    transition: var(--transition);
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--color-primary); }
+}
+
+/* 7. SELECTION & SCROLLBAR */
+::selection { background-color: var(--color-primary); color: var(--color-white); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-light-gray); }
+::-webkit-scrollbar-thumb { background: var(--color-primary); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary-dark); }
+
+/* 8. RESPONSIVE */
+@media (max-width: 1279px) {
+  :root { --header-height: 64px; }
+}
+
+@media (max-width: 768px) {
+  :root { --section-spacing: 65px; }
+  .container { width: min(100% - 30px, var(--container-width)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
