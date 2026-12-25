@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -61,8 +62,9 @@ export default function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const toggleDropdown = (label: string) =>
+  const toggleDropdown = (label: string) => {
     setActiveDropdown((prev) => (prev === label ? null : label));
+  };
 
   const closeMenus = () => {
     setMobileOpen(false);
@@ -79,24 +81,33 @@ export default function Navbar() {
 
   return (
     <header className={`${inter.className} relative z-50 w-full bg-white`}>
+
+      {/* MAIN NAVBAR */}
       <nav className="flex h-16 w-full items-center border-b border-[#eeeeee] xl:h-[72px]">
+
         {/* LOGO */}
         <Link
           href="/"
           onClick={closeMenus}
           className="flex h-full w-[220px] shrink-0 items-center bg-[#FF6514] pl-6 xl:w-[320px] xl:pl-14 2xl:w-[370px]"
-          style={{ clipPath: 'polygon(0 0, 100% 0, 81% 100%, 0 100%)' }}
+          style={{
+            clipPath: 'polygon(0 0, 100% 0, 81% 100%, 0 100%)',
+          }}
         >
           <span className="whitespace-nowrap text-xl font-extrabold text-white xl:text-[22px]">
             BOBO DESIGN
           </span>
         </Link>
 
-        {/* DESKTOP */}
+        {/* DESKTOP NAVIGATION */}
         <div className="hidden h-full flex-1 items-center justify-center xl:flex">
+
+          {/* NAVIGATION LINKS */}
           <div className="flex items-center gap-8 2xl:gap-10">
+
             {navigation.map((item) => (
               <div key={item.label} className="relative flex items-center">
+
                 {item.dropdown ? (
                   <>
                     <button
@@ -106,6 +117,7 @@ export default function Navbar() {
                       className={itemClass}
                     >
                       {item.label}
+                      <Chevron open={activeDropdown === item.label} />
                     </button>
 
                     {activeDropdown === item.label && (
@@ -129,33 +141,69 @@ export default function Navbar() {
                     {item.label}
                   </Link>
                 )}
+
               </div>
             ))}
+
           </div>
 
-          <Link
-            href="/contact"
-            onClick={closeMenus}
-            className="ml-8 flex h-9 w-[124px] items-center justify-center gap-2 whitespace-nowrap bg-[#FF6514] text-[12px] font-semibold text-white transition-colors hover:bg-[#DB5015]"
-          >
-            Get in touch
-          </Link>
+          {/* AUTHENTICATION AND CONTACT ACTIONS */}
+          <div className="ml-8 flex shrink-0 items-center gap-4 2xl:ml-10">
+
+            {/* LOGIN */}
+            <Link
+              href="/login"
+              onClick={closeMenus}
+              className="whitespace-nowrap text-[12px] font-semibold text-[#171717] transition-colors hover:text-[#FF6514]"
+            >
+              Login
+            </Link>
+
+            {/* SIGN UP */}
+            <Link
+              href="/signup"
+              onClick={closeMenus}
+              className="flex h-9 w-[90px] items-center justify-center whitespace-nowrap bg-[#FF6514] text-[12px] font-semibold text-white transition-colors hover:bg-[#DB5015]"
+            >
+              Sign up
+            </Link>
+
+            {/* GET IN TOUCH */}
+            <Link
+              href="/contact"
+              onClick={closeMenus}
+              className="flex h-9 w-[124px] items-center justify-center whitespace-nowrap bg-[#171717] text-[12px] font-semibold text-white transition-colors hover:bg-[#333333]"
+            >
+              Get in touch
+            </Link>
+
+            {/* SEARCH */}
+            <button
+              type="button"
+              onClick={toggleSearch}
+              aria-label="Toggle search"
+              aria-expanded={searchOpen}
+              className="ml-1 text-black transition-colors hover:text-[#FF6514]"
+            >
+              <SearchIcon />
+            </button>
+
+          </div>
+        </div>
+
+        {/* MOBILE AND TABLET CONTROLS */}
+        <div className="ml-auto flex items-center gap-4 pr-4 xl:hidden">
+
           <button
             type="button"
             onClick={toggleSearch}
             aria-label="Toggle search"
             aria-expanded={searchOpen}
-            className="ml-6 text-black hover:text-[#FF6514]"
+            className="text-black hover:text-[#FF6514]"
           >
             <SearchIcon />
           </button>
-        </div>
 
-        {/* MOBILE + TABLET CONTROLS */}
-        <div className="ml-auto flex items-center gap-4 pr-4 xl:hidden">
-          <button type="button" onClick={toggleSearch} aria-label="Toggle search">
-            <SearchIcon />
-          </button>
           <button
             type="button"
             onClick={() => {
@@ -169,14 +217,17 @@ export default function Navbar() {
           >
             {mobileOpen ? '×' : '☰'}
           </button>
+
         </div>
+
       </nav>
 
+      {/* SEARCH FORM */}
       {searchOpen && (
         <form
           action="/search"
           method="GET"
-          className="absolute left-0 top-full flex w-full items-center gap-3 border-b border-[#eeeeee] bg-white p-4 shadow-md"
+          className="absolute left-0 top-full z-50 flex w-full items-center gap-3 border-b border-[#eeeeee] bg-white p-4 shadow-md"
         >
           <input
             type="search"
@@ -184,55 +235,93 @@ export default function Navbar() {
             placeholder="Search here..."
             aria-label="Search"
             required
-            className="min-w-0 flex-1 text-sm"
+            className="min-w-0 flex-1 border-b border-gray-300 px-3 py-3 text-sm outline-none focus:border-[#FF6514]"
           />
-          <button type="submit" className="bg-[#FF6514] px-5 py-3 text-sm font-semibold text-white">
+
+          <button
+            type="submit"
+            className="bg-[#FF6514] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#DB5015]"
+          >
             Search
           </button>
         </form>
       )}
 
+      {/* MOBILE NAVIGATION */}
       {mobileOpen && (
-        <div className="absolute left-0 top-full flex w-full flex-col gap-5 bg-white p-5 shadow-lg xl:hidden">
+        <div className="absolute left-0 top-full z-50 flex w-full flex-col gap-5 border-t border-[#eeeeee] bg-white p-5 shadow-lg xl:hidden">
+
           {navigation.map((item) => (
             <div key={item.label}>
+
               {item.dropdown ? (
                 <>
                   <button
                     type="button"
                     onClick={() => toggleDropdown(item.label)}
                     aria-expanded={activeDropdown === item.label}
-                    className="flex w-full items-center justify-between text-sm font-semibold"
+                    className="flex w-full items-center justify-between text-sm font-semibold text-[#171717] hover:text-[#FF6514]"
                   >
                     {item.label}
                     <Chevron open={activeDropdown === item.label} />
                   </button>
+
                   {activeDropdown === item.label && (
                     <Link
                       href={item.href}
                       onClick={closeMenus}
-                      className="mt-3 block border-l-2 border-[#FF6514] py-2 pl-4 text-sm"
+                      className="mt-3 block border-l-2 border-[#FF6514] py-2 pl-4 text-sm text-gray-600 hover:text-[#FF6514]"
                     >
                       View all {item.label}
                     </Link>
                   )}
                 </>
               ) : (
-                <Link href={item.href} onClick={closeMenus} className="block text-sm font-semibold">
+                <Link
+                  href={item.href}
+                  onClick={closeMenus}
+                  className="block text-sm font-semibold text-[#171717] hover:text-[#FF6514]"
+                >
                   {item.label}
                 </Link>
               )}
+
             </div>
           ))}
+
+          {/* MOBILE AUTHENTICATION */}
+          <div className="flex gap-3 border-t border-gray-200 pt-5">
+
+            <Link
+              href="/login"
+              onClick={closeMenus}
+              className="flex-1 border border-[#171717] py-3 text-center text-sm font-semibold text-[#171717] transition-colors hover:border-[#FF6514] hover:text-[#FF6514]"
+            >
+              Login
+            </Link>
+
+            <Link
+              href="/signup"
+              onClick={closeMenus}
+              className="flex-1 bg-[#FF6514] py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#DB5015]"
+            >
+              Sign up
+            </Link>
+
+          </div>
+
+          {/* MOBILE CONTACT */}
           <Link
             href="/contact"
             onClick={closeMenus}
-            className="bg-[#FF6514] px-5 py-3 text-center text-sm font-semibold text-white"
+            className="bg-[#171717] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#333333]"
           >
             Get in touch
           </Link>
+
         </div>
       )}
+
     </header>
   );
 }
