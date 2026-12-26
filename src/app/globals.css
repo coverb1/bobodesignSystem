@@ -48,6 +48,25 @@
   img, video { display: block; max-width: 100%; }
   ul, ol { list-style: none; }
 
+/* Minimize horizontal project scrollbar */
+.scrollbar-hide {
+  scrollbar-width: thin;
+  scrollbar-color: #FF6514 #F5F5F5;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  height: 3px;
+}
+
+.scrollbar-hide::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+.scrollbar-hide::-webkit-scrollbar-thumb {
+  background: #FF6514;
+  border-radius: 10px;
+}
+
   /* 3. TYPOGRAPHY */
   h1, h2, h3, h4, h5, h6 {
     color: var(--color-black);
