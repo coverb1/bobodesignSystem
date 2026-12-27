@@ -152,7 +152,7 @@ export default function Navbar() {
 
             {/* LOGIN */}
             <Link
-              href="/Login"
+              href="/auth/Login"
               onClick={closeMenus}
               className="whitespace-nowrap text-[12px] font-semibold text-[#171717] transition-colors hover:text-[#FF6514]"
             >
@@ -161,7 +161,7 @@ export default function Navbar() {
 
             {/* SIGN UP */}
             <Link
-              href="/Signup"
+              href="/auth/Signup"
               onClick={closeMenus}
               className="flex h-9 w-[90px] items-center justify-center whitespace-nowrap bg-[#FF6514] text-[12px] font-semibold text-white transition-colors hover:bg-[#DB5015]"
             >
@@ -170,7 +170,7 @@ export default function Navbar() {
 
             {/* GET IN TOUCH */}
             <Link
-              href="/contact"
+              href="/GetInTouch"
               onClick={closeMenus}
               className="flex h-9 w-[124px] items-center justify-center whitespace-nowrap bg-[#171717] text-[12px] font-semibold text-white transition-colors hover:bg-[#333333]"
             >
@@ -293,7 +293,7 @@ export default function Navbar() {
           <div className="flex gap-3 border-t border-gray-200 pt-5">
 
             <Link
-              href="/login"
+              href="/auth/login"
               onClick={closeMenus}
               className="flex-1 border border-[#171717] py-3 text-center text-sm font-semibold text-[#171717] transition-colors hover:border-[#FF6514] hover:text-[#FF6514]"
             >
@@ -301,7 +301,7 @@ export default function Navbar() {
             </Link>
 
             <Link
-              href="/signup"
+              href="/auth/signup"
               onClick={closeMenus}
               className="flex-1 bg-[#FF6514] py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#DB5015]"
             >
