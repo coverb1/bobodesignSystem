@@ -152,7 +152,7 @@ export default function Navbar() {
 
             {/* LOGIN */}
             <Link
-              href="/login"
+              href="/Login"
               onClick={closeMenus}
               className="whitespace-nowrap text-[12px] font-semibold text-[#171717] transition-colors hover:text-[#FF6514]"
             >
