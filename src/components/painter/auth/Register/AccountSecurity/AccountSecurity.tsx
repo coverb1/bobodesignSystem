@@ -72,9 +72,7 @@ export default function PainterSecurityPage() {
             BOBO <span className="text-[#FF6514]">DESIGN HUB</span>
           </Link>
 
-          <span className="bg-[#FF6514] px-3 py-1 text-[10px] font-bold">PROFESSIONAL ACCOUNT</span>
-
-          <h2 className="mt-5 text-3xl font-bold">Account Security</h2>
+          <h2 className="mt-5 text-3xl text-white font-bold">Account Security</h2>
           <p className="mt-2 text-sm text-white/65">Step 3 of 3 — Protect your account.</p>
 
           <div className="mt-6 flex gap-2">
@@ -154,11 +152,16 @@ export default function PainterSecurityPage() {
             {/* BUTTONS */}
             <div className="flex gap-3">
               <Link href="/painter/auth/Register/ServicesOfferd" className="flex h-12 flex-1 items-center justify-center border border-white/30 text-sm font-semibold text-white hover:bg-white/10">
-                 Back
+                Back
               </Link>
-              <button type="submit" className="flex h-12 flex-1 items-center justify-center bg-[#FF6514] text-sm font-bold text-white transition hover:bg-[#DB5015]">
-                Create Account 
-              </button>
+
+              <Link
+                href="/"
+                className="flex h-12 flex-1 items-center justify-center bg-[#FF6514] text-sm font-bold text-white transition hover:bg-[#DB5015]"
+              >
+                Create Account
+              </Link>
+
             </div>
           </form>
 
