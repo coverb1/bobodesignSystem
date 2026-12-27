@@ -161,7 +161,7 @@ export default function Navbar() {
 
             {/* SIGN UP */}
             <Link
-              href="/auth/Signup"
+              href="/AccountType"
               onClick={closeMenus}
               className="flex h-9 w-[90px] items-center justify-center whitespace-nowrap bg-[#FF6514] text-[12px] font-semibold text-white transition-colors hover:bg-[#DB5015]"
             >

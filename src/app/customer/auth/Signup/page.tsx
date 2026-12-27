@@ -1,4 +1,4 @@
-import SignupPage from "@/components/auth/Register/signup"
+import SignupPage from "@/components/customer/auth/Register/signup"
 export  default function SignUp (){
       return (
         <div>
