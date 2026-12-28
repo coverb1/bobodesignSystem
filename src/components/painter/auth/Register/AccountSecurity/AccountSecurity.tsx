@@ -156,7 +156,7 @@ export default function PainterSecurityPage() {
               </Link>
 
               <Link
-                href="/"
+                href="/painter/Dashboard"
                 className="flex h-12 flex-1 items-center justify-center bg-[#FF6514] text-sm font-bold text-white transition hover:bg-[#DB5015]"
               >
                 Create Account
