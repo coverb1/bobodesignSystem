@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navigation = [
-  { name: 'Dashboard', href: '/painter/dashboard', icon: 'dashboard' },
-  { name: 'My Profile', href: '/painter/dashboard/profile', icon: 'person' },
-  { name: 'My Services', href: '/painter/dashboard/services', icon: 'design_services' },
+  { name: 'Dashboard', href: '/painter/Dashboard', icon: 'dashboard' },
+  { name: 'My Profile', href: '/painter/Dashboard/Profile', icon: 'person' },
+  // { name: 'My Services', href: '/painter/dashboard/services', icon: 'design_services' },
   { name: 'My Portfolio', href: '/painter/dashboard/portfolio', icon: 'photo_library' },
   { name: 'Customer Requests', href: '/painter/dashboard/requests', icon: 'assignment' },
   { name: 'My Schedule', href: '/painter/dashboard/schedule', icon: 'calendar_month' },
-  { name: 'Messages', href: '/painter/dashboard/messages', icon: 'chat' },
+  { name: 'Messages', href: '/painter/Dashboard/Messages', icon: 'chat' },
   { name: 'Reviews', href: '/painter/dashboard/reviews', icon: 'star' },
 ];
 
