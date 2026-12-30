@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -22,7 +23,7 @@ export default function LoginPage() {
         type="button"
         onClick={() => window.history.back()}
         aria-label="Go back"
-        className="absolute left-6 top-6 z-30 flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-all duration-300 hover:border-[#FF6514] hover:bg-[#FF6514]"
+        className="absolute left-6 top-6 z-30 flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-all duration-300 hover:border-[#0074BA] hover:bg-[#0074BA]"
       >
         <svg
           width="20"
@@ -53,11 +54,11 @@ export default function LoginPage() {
             {/* BRAND */}
             <Link href="/" className="inline-block">
               <h1 className="text-4xl font-extrabold tracking-tight">
-                BOBO <span className="text-white">DESIGN HUB</span>
+                BOBO <span className="text-[#ffffff]">DESIGN HUB</span>
               </h1>
             </Link>
 
-            <div className="mt-8 h-1 w-20 bg-[#FF6514]" />
+            <div className="mt-8 h-1 w-20 " />
 
             {/* INTRODUCTION */}
             <h2 className="mt-8 text-4xl font-bold leading-tight">
@@ -83,7 +84,7 @@ export default function LoginPage() {
             {/* MOBILE BRAND */}
             <Link href="/" className="mb-7 inline-block lg:hidden">
               <span className="text-xl font-extrabold">
-                BOBO <span className="text-[#FF6514]">DESIGN HUB</span>
+                BOBO <span className="text-[#0074BA]">DESIGN HUB</span>
               </span>
             </Link>
 
@@ -117,7 +118,7 @@ export default function LoginPage() {
                   placeholder="Enter your email"
                   autoComplete="email"
                   required
-                  className="h-11 w-full border border-white/20 bg-white px-4 text-sm text-[#171717] outline-none transition focus:border-[#FF6514]"
+                  className="h-11 w-full border border-white/20 bg-white px-4 text-sm text-[#171717] outline-none transition focus:border-[#0074BA] focus:ring-2 focus:ring-[#0074BA]/20"
                 />
               </div>
 
@@ -137,7 +138,7 @@ export default function LoginPage() {
                   placeholder="Enter your password"
                   autoComplete="current-password"
                   required
-                  className="h-11 w-full border border-white/20 bg-white px-4 text-sm text-[#171717] outline-none transition focus:border-[#FF6514]"
+                  className="h-11 w-full border border-white/20 bg-white px-4 text-sm text-[#171717] outline-none transition focus:border-[#0074BA] focus:ring-2 focus:ring-[#0074BA]/20"
                 />
               </div>
 
@@ -148,14 +149,14 @@ export default function LoginPage() {
                   <input
                     type="checkbox"
                     name="remember"
-                    className="h-4 w-4 accent-[#FF6514]"
+                    className="h-4 w-4 accent-[#0074BA]"
                   />
                   Remember me
                 </label>
 
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-[#FF6514] transition hover:underline"
+                  className="text-xs font-medium text-[#DBB600] transition hover:underline"
                 >
                   Forgot password?
                 </Link>
@@ -165,7 +166,7 @@ export default function LoginPage() {
               {/* LOGIN BUTTON */}
               <button
                 type="submit"
-                className="mt-3 flex h-12 w-full items-center justify-center gap-3 bg-[#FF6514] text-sm font-bold text-white transition duration-300 hover:bg-[#DB5015]"
+                className="mt-3 flex h-12 w-full items-center justify-center gap-3 bg-[#0074BA] text-sm font-bold text-white transition duration-300 hover:bg-[#005A91]"
               >
                 Login
                 <span aria-hidden="true">→</span>
@@ -198,7 +199,7 @@ export default function LoginPage() {
               Do not have an account?{' '}
               <Link
                 href="/AccountType"
-                className="font-bold text-[#FF6514] hover:underline"
+                className="font-bold text-[#DBB600] hover:underline"
               >
                 Sign up here
               </Link>

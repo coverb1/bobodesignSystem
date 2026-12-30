@@ -46,7 +46,6 @@ export default function ProjectCards() {
 
   return (
     <section className="bg-white py-12 md:py-16 lg:py-20">
-
       {/* PROJECT SCROLL CONTAINER */}
       <div className="relative w-full">
 
@@ -54,7 +53,7 @@ export default function ProjectCards() {
         <button
           onClick={() => scroll('left')}
           aria-label="Scroll projects left"
-          className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition-all duration-300 hover:bg-[#FF6514] hover:text-white md:left-6"
+          className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#171717] shadow-lg transition-all duration-300 hover:bg-[#0074BA] hover:text-white md:left-6"
         >
           <svg
             width="22"
@@ -74,7 +73,7 @@ export default function ProjectCards() {
         <button
           onClick={() => scroll('right')}
           aria-label="Scroll projects right"
-          className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition-all duration-300 hover:bg-[#FF6514] hover:text-white md:right-6"
+          className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#171717] shadow-lg transition-all duration-300 hover:bg-[#0074BA] hover:text-white md:right-6"
         >
           <svg
             width="22"
@@ -119,7 +118,7 @@ export default function ProjectCards() {
                 {/* CARD TEXT */}
                 <div className="absolute bottom-0 left-0 z-10 w-full p-6 md:p-8">
 
-                  <span className="inline-flex bg-[#FF6514] px-4 py-2 text-[10px] font-bold tracking-wide text-white">
+                  <span className="inline-flex bg-[#0074BA] px-4 py-2 text-[10px] font-bold tracking-wide text-white">
                     {project.category}
                   </span>
 
@@ -138,7 +137,6 @@ export default function ProjectCards() {
           </div>
         </div>
       </div>
-
     </section>
   );
 }

@@ -15,10 +15,10 @@ export default function ConversationList({
   onSelect,
 }: Props) {
   return (
-    <section className="flex h-full w-full flex-col border-r border-gray-100 bg-white md:w-[340px] md:shrink-0">
+    <section className="flex h-full w-full flex-col border-r border-[#E5E5E5] bg-white md:w-[340px] md:shrink-0">
 
       {/* HEADER */}
-      <div className="border-b border-gray-100 px-5 py-5">
+      <div className="border-b border-[#E5E5E5] px-5 py-5">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold text-[#171717]">
@@ -29,7 +29,7 @@ export default function ConversationList({
             </p>
           </div>
 
-          <div className="flex h-9 w-9 items-center justify-center  text-[#000000]">
+          <div className="flex h-9 w-9 items-center justify-center text-[#0074BA]">
             <span className="material-symbols-outlined">
               chat
             </span>
@@ -37,7 +37,7 @@ export default function ConversationList({
         </div>
 
         {/* SEARCH */}
-        <div className="mt-5 flex h-11 items-center gap-2 border border-gray-200 px-3">
+        <div className="mt-5 flex h-11 items-center gap-2 border border-[#E5E5E5] px-3 transition focus-within:border-[#0074BA] focus-within:ring-1 focus-within:ring-[#0074BA]">
           <span className="material-symbols-outlined text-xl text-[#737373]">
             search
           </span>
@@ -56,7 +56,7 @@ export default function ConversationList({
           All Conversations
         </p>
 
-        <span className=" px-2.5 py-1 text-xs font-bold text-[#000000]">
+        <span className="bg-[#E6F2F9] px-2.5 py-1 text-xs font-bold text-[#0074BA]">
           {conversations.length}
         </span>
       </div>
@@ -71,29 +71,31 @@ export default function ConversationList({
               key={conversation.id}
               type="button"
               onClick={() => onSelect(conversation.id)}
-              className={`flex w-full items-start gap-3 border-b border-gray-100 px-5 py-4 text-left transition ${
+              className={`flex w-full items-start gap-3 border-b border-[#E5E5E5] px-5 py-4 text-left transition ${
                 isSelected
-                  ? 'bg-[#FFF0E8]/70'
-                  : 'hover:bg-gray-50'
+                  ? 'bg-[#E6F2F9]'
+                  : 'hover:bg-[#F5F5F5]'
               }`}
             >
               {/* AVATAR */}
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFF0E8] font-bold text-[#FF6514]">
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E6F2F9] font-bold text-[#0074BA]">
                 {conversation.initials}
 
                 {conversation.online && (
-                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-green-500" />
+                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#007755]" />
                 )}
               </div>
 
               {/* CUSTOMER DETAILS */}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className={`truncate text-sm ${
-                    isSelected
-                      ? 'font-bold text-[#171717]'
-                      : 'font-semibold text-[#171717]'
-                  }`}>
+                  <h3
+                    className={`truncate text-sm ${
+                      isSelected
+                        ? 'font-bold text-[#171717]'
+                        : 'font-semibold text-[#171717]'
+                    }`}
+                  >
                     {conversation.customerName}
                   </h3>
 
@@ -108,7 +110,7 @@ export default function ConversationList({
                   </p>
 
                   {conversation.unread > 0 && (
-                    <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#FF6514] px-1 text-[10px] font-bold text-white">
+                    <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#0074BA] px-1 text-[10px] font-bold text-white">
                       {conversation.unread}
                     </span>
                   )}

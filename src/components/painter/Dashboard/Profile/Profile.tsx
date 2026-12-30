@@ -45,12 +45,12 @@ function SectionHeader({
   title: string;
 }) {
   return (
-    <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+    <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
       <h2 className="text-base font-bold text-[#171717]">{title}</h2>
 
       <button
         type="button"
-        className="flex h-9 items-center gap-2 bg-[#FF6514] px-4 text-xs font-semibold text-white transition hover:bg-[#DB5015]"
+        className="flex h-9 items-center gap-2 bg-[#0074BA] px-4 text-xs font-semibold text-white transition hover:bg-[#005A91]"
       >
         <MaterialIcon name="edit" />
         Edit
@@ -74,11 +74,11 @@ export default function MyProfile() {
       </div>
 
       {/* PROFILE SUMMARY */}
-      <section className="flex flex-col gap-5 border border-gray-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-5 border border-[#E5E5E5] bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
 
         <div className="flex items-center gap-4">
           {/* PROFILE IMAGE */}
-          <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center bg-[#FFF0E8] text-[#FF6514]">
+          <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center bg-[#E6F2F9] text-[#0074BA]">
             <MaterialIcon name="person" />
           </div>
 
@@ -101,7 +101,7 @@ export default function MyProfile() {
 
         <button
           type="button"
-          className="flex h-10 items-center justify-center gap-2 self-start border border-gray-200 px-5 text-sm font-semibold text-[#171717] transition hover:border-[#FF6514] hover:text-[#FF6514] sm:self-center"
+          className="flex h-10 items-center justify-center gap-2 self-start border border-[#E5E5E5] px-5 text-sm font-semibold text-[#171717] transition hover:border-[#0074BA] hover:text-[#0074BA] sm:self-center"
         >
           <MaterialIcon name="edit" />
           Edit Profile
@@ -109,71 +109,33 @@ export default function MyProfile() {
       </section>
 
       {/* PERSONAL INFORMATION */}
-      <section className="border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="border border-[#E5E5E5] bg-white p-5 shadow-sm sm:p-6">
         <SectionHeader title="Personal Information" />
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-7 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-          <Detail
-            label="First Name"
-            value={profile.firstName}
-          />
-
-          <Detail
-            label="Last Name"
-            value={profile.lastName}
-          />
-
-          <Detail
-            label="Date of Birth"
-            value={profile.dateOfBirth}
-          />
-
-          <Detail
-            label="Email Address"
-            value={profile.email}
-          />
-
-          <Detail
-            label="Phone Number"
-            value={profile.phone}
-          />
-
-          <Detail
-            label="User Role"
-            value={profile.role}
-          />
+          <Detail label="First Name" value={profile.firstName} />
+          <Detail label="Last Name" value={profile.lastName} />
+          <Detail label="Date of Birth" value={profile.dateOfBirth} />
+          <Detail label="Email Address" value={profile.email} />
+          <Detail label="Phone Number" value={profile.phone} />
+          <Detail label="User Role" value={profile.role} />
         </div>
       </section>
 
       {/* ADDRESS INFORMATION */}
-      <section className="border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="border border-[#E5E5E5] bg-white p-5 shadow-sm sm:p-6">
         <SectionHeader title="Address Information" />
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-7 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-          <Detail
-            label="Country"
-            value={profile.country}
-          />
-
-          <Detail
-            label="City"
-            value={profile.city}
-          />
-
-          <Detail
-            label="District"
-            value={profile.district}
-          />
-
-          <Detail
-            label="Sector"
-            value={profile.sector}
-          />
+          <Detail label="Country" value={profile.country} />
+          <Detail label="City" value={profile.city} />
+          <Detail label="District" value={profile.district} />
+          <Detail label="Sector" value={profile.sector} />
         </div>
       </section>
 
       {/* PROFESSIONAL INFORMATION */}
-      <section className="border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="border border-[#E5E5E5] bg-white p-5 shadow-sm sm:p-6">
         <SectionHeader title="Professional Information" />
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-7 pt-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -193,7 +155,7 @@ export default function MyProfile() {
           />
         </div>
 
-        <div className="mt-7 border-t border-gray-100 pt-5">
+        <div className="mt-7 border-t border-[#E5E5E5] pt-5">
           <p className="mb-2 text-xs font-medium text-[#737373]">
             About Me
           </p>

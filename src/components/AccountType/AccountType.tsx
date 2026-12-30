@@ -3,12 +3,15 @@ import Link from 'next/link';
 
 export default function ChooseAccountPage() {
   return (
-    <main className="relative flex min-h-screen flex-col items-center bg-white px-5 py-8">
+    <main className="relative flex min-h-screen flex-col items-center bg-white px-5 py-8 font-sans">
 
       {/* BRAND */}
       <div className="absolute left-6 top-6 sm:left-10 sm:top-8">
-        <Link href="/" className="text-2xl font-extrabold tracking-tight text-[#171717]">
-          BOBO <span className="text-[#FF6514]">DESIGN HUB</span>
+        <Link
+          href="/"
+          className="text-2xl font-extrabold tracking-tight text-[#171717]"
+        >
+          BOBO <span className="text-[#0074BA]">DESIGN HUB</span>
         </Link>
       </div>
 
@@ -32,27 +35,23 @@ export default function ChooseAccountPage() {
           {/* CUSTOMER CARD */}
           <Link
             href="/customer/auth/Signup"
-            className="group flex flex-col items-center border border-[#E5E5E5] bg-[#FAFAFA] p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6514] hover:shadow-lg"
+            className="group flex flex-col items-center border border-[#E5E5E5] bg-[#FAFAFA] p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#0074BA] hover:shadow-lg"
           >
-
             {/* ICON BACKGROUND */}
-            <div className="flex h-[190px] w-full items-center justify-center bg-[#FFF0E8] transition-colors duration-300 group-hover:bg-[#FFE1D1]">
+            <div className="flex h-[190px] w-full items-center justify-center bg-[#E6F2F9] transition-colors duration-300 group-hover:bg-[#D5EAF6]">
 
               <svg
                 width="85"
                 height="85"
                 viewBox="0 0 100 100"
                 fill="none"
-                stroke="#171717"
+                stroke="#0074BA"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                {/* PERSON */}
                 <circle cx="37" cy="24" r="10" />
                 <path d="M15 72c0-17 9-27 22-27 7 0 12 2 16 7" />
-
-                {/* BRIEFCASE */}
                 <rect x="48" y="52" width="38" height="29" rx="4" />
                 <path d="M59 52v-7h16v7" />
                 <path d="M48 64h38" />
@@ -64,7 +63,7 @@ export default function ChooseAccountPage() {
             {/* CARD TITLE */}
             <h2 className="mt-5 flex items-center gap-2 text-lg font-bold text-[#171717]">
               Im looking for a painter
-              <span className="text-[#FF6514] transition-transform group-hover:translate-x-1">
+              <span className="text-[#0074BA] transition-transform group-hover:translate-x-1">
                 →
               </span>
             </h2>
@@ -72,33 +71,28 @@ export default function ChooseAccountPage() {
             <p className="mt-2 text-sm text-[#737373]">
               Find professionals and hire painters
             </p>
-
           </Link>
 
           {/* PAINTER CARD */}
           <Link
             href="/painter/auth/Register/PersonalInformation"
-            className="group flex flex-col items-center border border-[#E5E5E5] bg-[#FAFAFA] p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6514] hover:shadow-lg"
+            className="group flex flex-col items-center border border-[#E5E5E5] bg-[#FAFAFA] p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#007755] hover:shadow-lg"
           >
-
             {/* ICON BACKGROUND */}
-            <div className="flex h-[190px] w-full items-center justify-center bg-[#FFF0E8] transition-colors duration-300 group-hover:bg-[#FFE1D1]">
+            <div className="flex h-[190px] w-full items-center justify-center bg-[#E6F2ED] transition-colors duration-300 group-hover:bg-[#D5E9DF]">
 
               <svg
                 width="85"
                 height="85"
                 viewBox="0 0 100 100"
                 fill="none"
-                stroke="#171717"
+                stroke="#007755"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                {/* PERSON */}
                 <circle cx="37" cy="24" r="10" />
                 <path d="M15 72c0-17 9-27 22-27 7 0 12 2 16 7" />
-
-                {/* LAPTOP / WORKSPACE */}
                 <path d="M45 52h40l-7 29H38l7-29Z" />
                 <path d="M33 83h56" />
                 <path d="M61 63h8" />
@@ -109,7 +103,7 @@ export default function ChooseAccountPage() {
             {/* CARD TITLE */}
             <h2 className="mt-5 flex items-center gap-2 text-lg font-bold text-[#171717]">
               Im a painter
-              <span className="text-[#FF6514] transition-transform group-hover:translate-x-1">
+              <span className="text-[#007755] transition-transform group-hover:translate-x-1">
                 →
               </span>
             </h2>
@@ -117,7 +111,6 @@ export default function ChooseAccountPage() {
             <p className="mt-2 text-sm text-[#737373]">
               Showcase your work and find customers
             </p>
-
           </Link>
 
         </div>
@@ -127,7 +120,7 @@ export default function ChooseAccountPage() {
           Already have an account?{' '}
           <Link
             href="/auth/Login"
-            className="font-semibold text-[#FF6514] transition hover:underline"
+            className="font-semibold text-[#0074BA] transition hover:underline"
           >
             Log in
           </Link>

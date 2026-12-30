@@ -21,7 +21,7 @@ export default function PainterDashboardPage() {
 
         <Link
           href="/painter/dashboard/portfolio"
-          className="flex h-11 items-center gap-2 bg-[#FF6514] px-5 text-sm font-bold text-white transition hover:bg-[#DB5015]"
+          className="flex h-11 items-center gap-2 bg-[#0074BA] px-5 text-sm font-bold text-white transition hover:bg-[#005A91]"
         >
           <span className="material-symbols-outlined text-xl">
             add

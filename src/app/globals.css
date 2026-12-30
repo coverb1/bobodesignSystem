@@ -1,11 +1,22 @@
+
 @import "tailwindcss";
 
 /* 1. DESIGN TOKENS */
 :root {
-  --color-primary: #F26522;
-  --color-primary-dark: #DB5015;
-  --color-primary-light: #FFF0E8;
+  /* Rwanda Flag Colors */
+  --color-primary: #0074BA;
+  --color-primary-dark: #005A91;
+  --color-primary-light: #E6F2F9;
 
+  --color-secondary: #DBB600;
+  --color-secondary-dark: #B99A00;
+  --color-secondary-light: #FBF5D9;
+
+  --color-accent: #007755;
+  --color-accent-dark: #005B40;
+  --color-accent-light: #E6F2ED;
+
+  /* Neutral Colors */
   --color-black: #171717;
   --color-dark: #262626;
   --color-gray: #737373;
@@ -15,6 +26,8 @@
 
   --background: #FFFFFF;
   --foreground: #171717;
+
+  /* ORIGINAL FONT */
   --font-body: Arial, Helvetica, sans-serif;
 
   --container-width: 1440px;
@@ -25,7 +38,11 @@
 
 @layer base {
   /* 2. RESET & BASE STYLES */
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
   html {
     scroll-behavior: smooth;
@@ -42,50 +59,81 @@
     overflow-x: hidden;
   }
 
-  button, input, textarea, select { font: inherit; }
-  button { cursor: pointer; }
-  a { color: inherit; text-decoration: none; }
-  img, video { display: block; max-width: 100%; }
-  ul, ol { list-style: none; }
+  button, input, textarea, select {
+    font: inherit;
+  }
 
-/* Minimize horizontal project scrollbar */
-.scrollbar-hide {
-  scrollbar-width: thin;
-  scrollbar-color: #FF6514 #F5F5F5;
-}
+  button {
+    cursor: pointer;
+  }
 
-.scrollbar-hide::-webkit-scrollbar {
-  height: 3px;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-.scrollbar-hide::-webkit-scrollbar-track {
-  background: #F5F5F5;
-}
+  img, video {
+    display: block;
+    max-width: 100%;
+  }
 
-.scrollbar-hide::-webkit-scrollbar-thumb {
-  background: #FF6514;
-  border-radius: 10px;
-}
+  ul, ol {
+    list-style: none;
+  }
 
-  /* 3. TYPOGRAPHY */
+  /* 3. PROJECT SCROLLBAR */
+  .scrollbar-hide {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) var(--color-light-gray);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar-track {
+    background: var(--color-light-gray);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 10px;
+  }
+
+  /* 4. ORIGINAL TYPOGRAPHY */
   h1, h2, h3, h4, h5, h6 {
     color: var(--color-black);
     font-weight: 800;
     line-height: 1.15;
   }
-  h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
-  h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
-  h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
-  p { color: var(--color-gray); }
 
-  /* 4. LAYOUT */
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  p {
+    color: var(--color-gray);
+  }
+
+  /* 5. LAYOUT */
   .container {
     width: min(100% - 40px, var(--container-width));
     margin-inline: auto;
   }
-  .section { padding-block: var(--section-spacing); }
 
-  /* 5. BUTTONS */
+  .section {
+    padding-block: var(--section-spacing);
+  }
+
+  /* 6. BUTTONS */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -98,16 +146,38 @@
     transition: var(--transition);
     cursor: pointer;
   }
-  .btn-primary { background-color: var(--color-primary); color: var(--color-white); }
-  .btn-primary:hover { background-color: var(--color-primary-dark); }
+
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary-dark);
+  }
+
   .btn-outline {
     border-color: var(--color-primary);
     background-color: transparent;
     color: var(--color-primary);
   }
-  .btn-outline:hover { background-color: var(--color-primary); color: var(--color-white); }
 
-  /* 6. FORM ELEMENTS */
+  .btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-black);
+  }
+
+  .btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  /* 7. FORM ELEMENTS */
   input, textarea, select {
     width: 100%;
     padding: 12px 15px;
@@ -117,28 +187,58 @@
     color: var(--color-black);
     transition: var(--transition);
   }
-  input:focus, textarea:focus, select:focus { border-color: var(--color-primary); }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--color-primary);
+  }
 }
 
-/* 7. SELECTION & SCROLLBAR */
-::selection { background-color: var(--color-primary); color: var(--color-white); }
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--color-light-gray); }
-::-webkit-scrollbar-thumb { background: var(--color-primary); }
-::-webkit-scrollbar-thumb:hover { background: var(--color-primary-dark); }
+/* 8. SELECTION & SCROLLBAR */
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
 
-/* 8. RESPONSIVE */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-dark);
+}
+
+/* 9. RESPONSIVE */
 @media (max-width: 1279px) {
-  :root { --header-height: 64px; }
+  :root {
+    --header-height: 64px;
+  }
 }
 
 @media (max-width: 768px) {
-  :root { --section-spacing: 65px; }
-  .container { width: min(100% - 30px, var(--container-width)); }
+  :root {
+    --section-spacing: 65px;
+  }
+
+  .container {
+    width: min(100% - 30px, var(--container-width));
+  }
 }
 
+/* 10. REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

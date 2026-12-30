@@ -7,7 +7,7 @@ type Props = {
 
 export default function ChatMessages({ messages }: Props) {
   return (
-    <div className="flex-1 space-y-5 overflow-y-auto bg-[#F8F8F8] px-4 py-6 sm:px-6">
+    <div className="flex-1 space-y-5 overflow-y-auto bg-[#F5F5F5] px-4 py-6 sm:px-6">
 
       <div className="flex justify-center">
         <span className="bg-white px-4 py-2 text-[11px] text-[#737373]">
@@ -23,15 +23,17 @@ export default function ChatMessages({ messages }: Props) {
             key={message.id}
             className={`flex ${isPainter ? 'justify-end' : 'justify-start'}`}
           >
-            <div className={`flex max-w-[85%] flex-col ${
-              isPainter ? 'items-end' : 'items-start'
-            }`}>
+            <div
+              className={`flex max-w-[85%] flex-col ${
+                isPainter ? 'items-end' : 'items-start'
+              }`}
+            >
 
               <div
                 className={`px-4 py-3 text-sm leading-6 ${
                   isPainter
-                    ? 'rounded-2xl rounded-br-sm bg-[#FF6514] text-white'
-                    : 'rounded-2xl rounded-bl-sm border border-gray-100 bg-white text-[#171717]'
+                    ? 'rounded-2xl rounded-br-sm bg-[#0074BA] text-white'
+                    : 'rounded-2xl rounded-bl-sm border border-[#E5E5E5] bg-white text-[#171717]'
                 }`}
               >
                 {message.text}
@@ -41,7 +43,7 @@ export default function ChatMessages({ messages }: Props) {
                 {message.time}
 
                 {isPainter && (
-                  <span className="ml-2 material-symbols-outlined align-middle text-[14px] text-[#FF6514]">
+                  <span className="ml-2 material-symbols-outlined align-middle text-[14px] text-[#0074BA]">
                     done_all
                   </span>
                 )}

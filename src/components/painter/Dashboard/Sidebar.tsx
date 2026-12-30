@@ -27,12 +27,12 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 z-40 flex h-screen w-[260px] flex-col overflow-y-auto border-r border-gray-100 bg-white text-[#171717]">
+    <aside className="fixed left-0 top-0 z-40 flex h-screen w-[260px] flex-col overflow-y-auto border-r border-[#E5E5E5] bg-white text-[#171717]">
 
       {/* LOGO */}
-      <div className="border-b border-gray-100 px-6 py-7">
+      <div className="border-b border-[#E5E5E5] px-6 py-7">
         <Link href="/" className="text-xl font-extrabold tracking-tight">
-          BOBO <span className="text-[#FF6514]">DESIGN HUB</span>
+          BOBO <span className="text-[#0074BA]">DESIGN HUB</span>
         </Link>
 
         <p className="mt-2 text-xs text-[#737373]">
@@ -48,7 +48,6 @@ export default function Sidebar() {
         </p>
 
         <nav className="space-y-1 pr-4">
-
           {navigation.map((item) => {
             const isActive =
               item.href === '/painter/Dashboard'
@@ -59,18 +58,17 @@ export default function Sidebar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`relative flex items-center gap-3 px-7 py-3 text-sm font-medium transition ${isActive
-                    ? 'bg-[#FFF0E8] text-[#FF6514] before:absolute before:bottom-3 before:left-0 before:top-3 before:w-[3px] before:rounded-full before:bg-[#FF6514]'
-                    : 'text-[#737373] hover:bg-[#FFF0E8]/60 hover:text-[#FF6514]'
-                  }`}
+                className={`relative flex items-center gap-3 px-7 py-3 text-sm font-medium transition ${
+                  isActive
+                    ? 'bg-[#E6F2F9] text-[#0074BA] before:absolute before:bottom-3 before:left-0 before:top-3 before:w-[3px] before:rounded-full before:bg-[#0074BA]'
+                    : 'text-[#737373] hover:bg-[#E6F2F9]/70 hover:text-[#0074BA]'
+                }`}
               >
                 <MaterialIcon name={item.icon} />
-
                 <span>{item.name}</span>
               </Link>
             );
           })}
-
         </nav>
 
         {/* ACCOUNT */}
@@ -81,10 +79,11 @@ export default function Sidebar() {
         <nav className="pr-4">
           <Link
             href="/painter/dashboard/settings"
-            className={`relative flex items-center gap-3 px-7 py-3 text-sm font-medium transition ${pathname.startsWith('/painter/dashboard/settings')
-              ? 'bg-[#FFF0E8] text-[#FF6514] before:absolute before:bottom-0 before:left-0 before:top-0 before:w-[4px] before:bg-[#FF6514]'
-              : 'text-[#737373] hover:bg-[#FFF0E8]/60 hover:text-[#FF6514]'
-              }`}
+            className={`relative flex items-center gap-3 px-7 py-3 text-sm font-medium transition ${
+              pathname.startsWith('/painter/dashboard/settings')
+                ? 'bg-[#E6F2F9] text-[#0074BA] before:absolute before:bottom-0 before:left-0 before:top-0 before:w-[3px] before:bg-[#0074BA]'
+                : 'text-[#737373] hover:bg-[#E6F2F9]/70 hover:text-[#0074BA]'
+            }`}
           >
             <MaterialIcon name="settings" />
             <span>Settings</span>
@@ -94,10 +93,10 @@ export default function Sidebar() {
       </div>
 
       {/* BOTTOM INFORMATION */}
-      <div className="border-t border-gray-100 p-5">
+      <div className="border-t border-[#E5E5E5] p-5">
 
-        <div className="bg-[#FFF0E8] p-4">
-          <div className="mb-3 flex h-10 w-10 items-center justify-center bg-white text-[#FF6514]">
+        <div className="bg-[#E6F2F9] p-4">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center bg-white text-[#0074BA]">
             <MaterialIcon name="brush" />
           </div>
 
@@ -111,7 +110,7 @@ export default function Sidebar() {
 
           <Link
             href="/painter/dashboard/portfolio"
-            className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#FF6514] hover:text-[#DB5015]"
+            className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0074BA] transition hover:text-[#005A91]"
           >
             Update Portfolio
             <MaterialIcon name="arrow_forward" />
@@ -121,7 +120,7 @@ export default function Sidebar() {
         {/* LOGOUT */}
         <Link
           href="/login"
-          className="mt-4 flex items-center gap-3 px-2 py-3 text-sm font-medium text-[#737373] transition hover:text-[#FF6514]"
+          className="mt-4 flex items-center gap-3 px-2 py-3 text-sm font-medium text-[#737373] transition hover:text-[#007755]"
         >
           <MaterialIcon name="logout" />
           Logout

@@ -30,10 +30,10 @@ const requests = [
 
 export default function RecentRequests() {
   return (
-    <section className="border border-gray-200 bg-white">
+    <section className="border border-[#E5E5E5] bg-white">
 
       {/* HEADER */}
-      <div className="flex items-center justify-between border-b border-gray-100 px-5 py-5">
+      <div className="flex items-center justify-between border-b border-[#E5E5E5] px-5 py-5">
         <div>
           <h2 className="text-lg font-bold text-[#171717]">
             Recent Customer Requests
@@ -46,7 +46,7 @@ export default function RecentRequests() {
 
         <Link
           href="/painter/dashboard/requests"
-          className="flex items-center gap-1 text-sm font-semibold text-[#FF6514] transition hover:text-[#DB5015]"
+          className="flex items-center gap-1 text-sm font-semibold text-[#0074BA] transition hover:text-[#005A91]"
         >
           View All
 
@@ -59,7 +59,7 @@ export default function RecentRequests() {
       {/* TABLE */}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[650px] text-left">
-          <thead className="bg-gray-50">
+          <thead className="bg-[#F5F5F5]">
             <tr className="text-xs text-[#737373]">
               <th className="px-5 py-4 font-semibold">Customer</th>
               <th className="px-5 py-4 font-semibold">Service</th>
@@ -73,7 +73,7 @@ export default function RecentRequests() {
             {requests.map((request) => (
               <tr
                 key={request.id}
-                className="border-t border-gray-100 text-sm"
+                className="border-t border-[#E5E5E5] text-sm transition hover:bg-[#F5F5F5]"
               >
                 <td className="px-5 py-4 font-semibold text-[#171717]">
                   {request.customer}
@@ -93,10 +93,10 @@ export default function RecentRequests() {
 
                 <td className="px-5 py-4">
                   <span
-                    className={`px-3 py-1 text-xs font-semibold ${
+                    className={`inline-flex px-3 py-1 text-xs font-semibold ${
                       request.status === 'Accepted'
-                        ? ' text-green-700'
-                        : ' text-[#DB5015]'
+                        ? 'bg-[#E6F2ED] text-[#007755]'
+                        : 'bg-[#FBF5D9] text-[#B99A00]'
                     }`}
                   >
                     {request.status}

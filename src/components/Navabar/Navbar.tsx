@@ -3,9 +3,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Inter } from 'next/font/google';
-
-const inter = Inter({ subsets: ['latin'] });
 
 type NavigationItem = {
   label: string;
@@ -63,7 +60,9 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const toggleDropdown = (label: string) => {
-    setActiveDropdown((prev) => (prev === label ? null : label));
+    setActiveDropdown((prev) =>
+      prev === label ? null : label
+    );
   };
 
   const closeMenus = () => {
@@ -77,10 +76,10 @@ export default function Navbar() {
   };
 
   const itemClass =
-    'flex items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent py-2 text-[13px] font-semibold text-black transition-colors hover:border-[#FF6514] hover:text-[#FF6514]';
+    'flex items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent py-2 text-[13px] font-semibold text-black transition-colors hover:border-[#0074BA] hover:text-[#005A91]';
 
   return (
-    <header className={`${inter.className} relative z-50 w-full bg-white`}>
+    <header className="relative z-50 w-full bg-white font-[Arial,Helvetica,sans-serif]">
 
       {/* MAIN NAVBAR */}
       <nav className="flex h-16 w-full items-center border-b border-[#eeeeee] xl:h-[72px]">
@@ -89,7 +88,7 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={closeMenus}
-          className="flex h-full w-[220px] shrink-0 items-center bg-[#FF6514] pl-6 xl:w-[320px] xl:pl-14 2xl:w-[370px]"
+          className="flex h-full w-[220px] shrink-0 items-center bg-[#0074BA] pl-6 xl:w-[320px] xl:pl-14 2xl:w-[370px]"
           style={{
             clipPath: 'polygon(0 0, 100% 0, 81% 100%, 0 100%)',
           }}
@@ -125,7 +124,7 @@ export default function Navbar() {
                         <Link
                           href={item.href}
                           onClick={closeMenus}
-                          className="block px-4 py-3 text-sm font-medium hover:bg-[#FFF0E8] hover:text-[#FF6514]"
+                          className="block px-4 py-3 text-sm font-medium hover:bg-[#E6F2F9] hover:text-[#005A91]"
                         >
                           View all {item.label}
                         </Link>
@@ -154,7 +153,7 @@ export default function Navbar() {
             <Link
               href="/auth/Login"
               onClick={closeMenus}
-              className="whitespace-nowrap text-[12px] font-semibold text-[#171717] transition-colors hover:text-[#FF6514]"
+              className="whitespace-nowrap text-[12px] font-semibold text-[#171717] transition-colors hover:text-[#0074BA]"
             >
               Login
             </Link>
@@ -163,7 +162,7 @@ export default function Navbar() {
             <Link
               href="/AccountType"
               onClick={closeMenus}
-              className="flex h-9 w-[90px] items-center justify-center whitespace-nowrap bg-[#FF6514] text-[12px] font-semibold text-white transition-colors hover:bg-[#DB5015]"
+              className="flex h-9 w-[90px] items-center justify-center whitespace-nowrap bg-[#DBB600] text-[12px] font-semibold text-[#171717] transition-colors hover:bg-[#B99A00]"
             >
               Sign up
             </Link>
@@ -172,7 +171,7 @@ export default function Navbar() {
             <Link
               href="/GetInTouch"
               onClick={closeMenus}
-              className="flex h-9 w-[124px] items-center justify-center whitespace-nowrap bg-[#171717] text-[12px] font-semibold text-white transition-colors hover:bg-[#333333]"
+              className="flex h-9 w-[124px] items-center justify-center whitespace-nowrap bg-[#007755] text-[12px] font-semibold text-white transition-colors hover:bg-[#005B40]"
             >
               Get in touch
             </Link>
@@ -183,7 +182,7 @@ export default function Navbar() {
               onClick={toggleSearch}
               aria-label="Toggle search"
               aria-expanded={searchOpen}
-              className="ml-1 text-black transition-colors hover:text-[#FF6514]"
+              className="ml-1 text-black transition-colors hover:text-[#0074BA]"
             >
               <SearchIcon />
             </button>
@@ -199,7 +198,7 @@ export default function Navbar() {
             onClick={toggleSearch}
             aria-label="Toggle search"
             aria-expanded={searchOpen}
-            className="text-black hover:text-[#FF6514]"
+            className="text-black hover:text-[#0074BA]"
           >
             <SearchIcon />
           </button>
@@ -235,12 +234,12 @@ export default function Navbar() {
             placeholder="Search here..."
             aria-label="Search"
             required
-            className="min-w-0 flex-1 border-b border-gray-300 px-3 py-3 text-sm outline-none focus:border-[#FF6514]"
+            className="min-w-0 flex-1 border-b border-gray-300 px-3 py-3 text-sm outline-none focus:border-[#0074BA]"
           />
 
           <button
             type="submit"
-            className="bg-[#FF6514] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#DB5015]"
+            className="bg-[#0074BA] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#005A91]"
           >
             Search
           </button>
@@ -260,7 +259,7 @@ export default function Navbar() {
                     type="button"
                     onClick={() => toggleDropdown(item.label)}
                     aria-expanded={activeDropdown === item.label}
-                    className="flex w-full items-center justify-between text-sm font-semibold text-[#171717] hover:text-[#FF6514]"
+                    className="flex w-full items-center justify-between text-sm font-semibold text-[#171717] hover:text-[#0074BA]"
                   >
                     {item.label}
                     <Chevron open={activeDropdown === item.label} />
@@ -270,7 +269,7 @@ export default function Navbar() {
                     <Link
                       href={item.href}
                       onClick={closeMenus}
-                      className="mt-3 block border-l-2 border-[#FF6514] py-2 pl-4 text-sm text-gray-600 hover:text-[#FF6514]"
+                      className="mt-3 block border-l-2 border-[#0074BA] py-2 pl-4 text-sm text-gray-600 hover:text-[#005A91]"
                     >
                       View all {item.label}
                     </Link>
@@ -280,7 +279,7 @@ export default function Navbar() {
                 <Link
                   href={item.href}
                   onClick={closeMenus}
-                  className="block text-sm font-semibold text-[#171717] hover:text-[#FF6514]"
+                  className="block text-sm font-semibold text-[#171717] hover:text-[#0074BA]"
                 >
                   {item.label}
                 </Link>
@@ -295,7 +294,7 @@ export default function Navbar() {
             <Link
               href="/auth/login"
               onClick={closeMenus}
-              className="flex-1 border border-[#171717] py-3 text-center text-sm font-semibold text-[#171717] transition-colors hover:border-[#FF6514] hover:text-[#FF6514]"
+              className="flex-1 border border-[#171717] py-3 text-center text-sm font-semibold text-[#171717] transition-colors hover:border-[#0074BA] hover:text-[#0074BA]"
             >
               Login
             </Link>
@@ -303,7 +302,7 @@ export default function Navbar() {
             <Link
               href="/auth/signup"
               onClick={closeMenus}
-              className="flex-1 bg-[#FF6514] py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#DB5015]"
+              className="flex-1 bg-[#DBB600] py-3 text-center text-sm font-semibold text-[#171717] transition-colors hover:bg-[#B99A00]"
             >
               Sign up
             </Link>
@@ -314,7 +313,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={closeMenus}
-            className="bg-[#171717] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#333333]"
+            className="bg-[#007755] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#005B40]"
           >
             Get in touch
           </Link>

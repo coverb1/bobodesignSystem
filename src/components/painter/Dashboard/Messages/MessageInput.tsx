@@ -27,9 +27,9 @@ export default function MessageInput({ onSend }: Props) {
   }
 
   return (
-    <div className="border-t border-gray-100 bg-white p-4 sm:px-6">
+    <div className="border-t border-[#E5E5E5] bg-white p-4 sm:px-6">
 
-      <div className="border border-gray-200 p-3 transition focus-within:border-[#FF6514]">
+      <div className="border border-[#E5E5E5] p-3 transition focus-within:border-[#0074BA] focus-within:ring-1 focus-within:ring-[#0074BA]">
 
         <textarea
           value={message}
@@ -45,7 +45,7 @@ export default function MessageInput({ onSend }: Props) {
           {/* ATTACHMENT AND EMOJI */}
           <div className="flex items-center gap-2">
             <label
-              className="flex h-9 w-9 cursor-pointer items-center justify-center text-[#737373] transition hover:bg-[#FFF0E8] hover:text-[#FF6514]"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center text-[#737373] transition hover:bg-[#E6F2F9] hover:text-[#0074BA]"
               title="Attach a file"
             >
               <span className="material-symbols-outlined">
@@ -62,7 +62,7 @@ export default function MessageInput({ onSend }: Props) {
             <button
               type="button"
               aria-label="Emoji"
-              className="flex h-9 w-9 items-center justify-center text-[#737373] transition hover:bg-[#FFF0E8] hover:text-[#FF6514]"
+              className="flex h-9 w-9 items-center justify-center text-[#737373] transition hover:bg-[#E6F2F9] hover:text-[#0074BA]"
             >
               <span className="material-symbols-outlined">
                 sentiment_satisfied
@@ -75,7 +75,7 @@ export default function MessageInput({ onSend }: Props) {
             type="button"
             onClick={handleSend}
             disabled={!message.trim()}
-            className="flex h-10 items-center gap-2 bg-[#FF6514] px-5 text-sm font-semibold text-white transition hover:bg-[#DB5015] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-10 items-center gap-2 bg-[#0074BA] px-5 text-sm font-semibold text-white transition hover:bg-[#005A91] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Send
 
