@@ -56,7 +56,7 @@ export default function ConversationList({
           All Conversations
         </p>
 
-        <span className="bg-[#E6F2F9] px-2.5 py-1 text-xs font-bold text-[#0074BA]">
+        <span className="px-2.5 py-1 text-xs font-bold text-[#000000]">
           {conversations.length}
         </span>
       </div>

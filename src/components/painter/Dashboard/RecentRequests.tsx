@@ -95,8 +95,8 @@ export default function RecentRequests() {
                   <span
                     className={`inline-flex px-3 py-1 text-xs font-semibold ${
                       request.status === 'Accepted'
-                        ? 'bg-[#E6F2ED] text-[#007755]'
-                        : 'bg-[#FBF5D9] text-[#B99A00]'
+                        ? ' text-[#007755]'
+                        : ' text-[#B99A00]'
                     }`}
                   >
                     {request.status}
